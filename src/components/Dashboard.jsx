@@ -13,7 +13,7 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("http://localhost:3000/mobiles");
+      let apiResponse = await axios.get("https://miniprojectbe.onrender.com/");
 
       if (apiResponse.status === 200) {
         setMobileData(apiResponse.data);
