@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "./components/Header";
 import Searchbar from "./components/SearchBar";
 import Dashboard from "./components/Dashboard";
 import Footer from "./components/Footer";
 
-const Home = () => {
+const Home = ({ setEditId, favorites, setFavorites }) => {
+
+  const [search, setSearch] = useState("");
+
   return (
     <>
       <Header />
@@ -21,9 +24,14 @@ const Home = () => {
           </p>
         </div>
 
-        <Searchbar />
+        <Searchbar search={search} setSearch={setSearch} />
 
-        <Dashboard />
+        <Dashboard
+          setEditId={setEditId}
+          search={search}
+          favorites={favorites}
+          setFavorites={setFavorites}
+        />
 
       </div>
 

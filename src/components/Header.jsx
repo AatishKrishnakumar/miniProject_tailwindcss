@@ -1,9 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
     <>
-      <div className="bg-blue-600 text-white p-4">
+      <div className="bg-black text-white p-4">
 
         <div className="container mx-auto flex justify-between items-center">
 
@@ -14,21 +15,21 @@ const Header = () => {
           <ul className="flex gap-5">
 
             <li>
-              <a href="/" className="hover:text-gray-200">
+              <Link to="/" className="hover:text-gray-200">
                 Home
-              </a>
+              </Link>
             </li>
 
             <li>
-              <a href="#mobiles" className="hover:text-gray-200">
+              <a href="/#mobiles" className="hover:text-gray-200">
                 Mobiles
               </a>
             </li>
 
             <li>
-              <a href="#about" className="hover:text-gray-200">
-                About
-              </a>
+              <Link to="/favorites" className="hover:text-gray-200">
+                Favorites
+              </Link>
             </li>
 
           </ul>

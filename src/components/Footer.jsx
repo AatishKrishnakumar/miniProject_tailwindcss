@@ -3,7 +3,7 @@ import React from "react";
 const Footer = () => {
   return (
     <>
-      <div className="bg-blue-600 text-white p-6 mt-10">
+      <div className="bg-black text-white p-6 mt-10">
 
         <div className="text-center">
 
