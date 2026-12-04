@@ -19,7 +19,7 @@ const AddMobile = () => {
   const onAddClick = async () => {
 
     try {
-      let apiResponse = await axios.post("https://miniprojectbe.onrender.com/", {
+      let apiResponse = await axios.post("https://miniprojectbe.onrender.com/mobiles/", {
         brand,
         model,
         price,

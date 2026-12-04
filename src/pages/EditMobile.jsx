@@ -30,7 +30,7 @@ const EditMobile = ({ editId }) => {
 
     try {
       let apiResponse = await axios.get(
-        `https://miniprojectbe.onrender.com/${editId}`
+        `https://miniprojectbe.onrender.com/mobiles/${editId}`
       );
 
       if (apiResponse.status === 200) {
@@ -55,7 +55,7 @@ const EditMobile = ({ editId }) => {
 
     try {
       let apiResponse = await axios.put(
-        `https://miniprojectbe.onrender.com/${editId}`,
+        `https://miniprojectbe.onrender.com/mobiles/${editId}`,
         {
           brand,
           model,

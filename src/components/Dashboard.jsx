@@ -13,10 +13,11 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("https://miniprojectbe.onrender.com/");
+      let apiResponse = await axios.get("https://miniprojectbe.onrender.com/mobiles/");
 
       if (apiResponse.status === 200) {
         setMobileData(apiResponse.data);
+        
       } else {
         alert("API call failed");
       }
@@ -50,7 +51,7 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
   const onDeleteClick = async (id) => {
     try {
       let apiResponse = await axios.delete(
-        `https://miniprojectbe.onrender.com/${id}`
+        `https://miniprojectbe.onrender.com/mobiles/${id}`
       );
 
       if (apiResponse.status === 200) {
