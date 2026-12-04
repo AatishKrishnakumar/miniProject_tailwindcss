@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
   const [mobileData, setMobileData] = useState([]);
@@ -19,11 +20,11 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
         setMobileData(apiResponse.data);
         
       } else {
-        alert("API call failed");
+        toast.error("API call failed");
       }
     } catch (error) {
       console.log(error);
-      alert("API calling failed");
+      toast.error("API calling failed");
     }
   };
 
@@ -41,10 +42,10 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
     let alreadyAdded = favorites.find((item) => item.id === mobile.id);
 
     if (alreadyAdded) {
-      alert("Already added to favorites");
+      toast.warning("Already added to favorites");
     } else {
       setFavorites([...favorites, mobile]);
-      alert("Added to favorites");
+      toast.success("Added to favorites");
     }
   };
 
@@ -55,14 +56,14 @@ const Dashboard = ({ setEditId, search, favorites, setFavorites }) => {
       );
 
       if (apiResponse.status === 200) {
-        alert("Mobile deleted successfully");
+        toast.success("Mobile deleted successfully");
         getData();
       } else {
-        alert("API calling failed");
+        toast.error("API calling failed");
       }
     } catch (error) {
       console.log(error);
-      alert("API calling failed");
+      toast.error("API calling failed");
     }
   };
 

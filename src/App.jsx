@@ -5,6 +5,8 @@ import Home from "./Home";
 import AddMobile from "./pages/AddMobile";
 import EditMobile from "./pages/EditMobile";
 import Favorites from "./pages/Favorites";
+import { ToastContainer } from "react-toastify";
+import { Bounce } from "react-toastify";
 
 function App() {
   const [editId, setEditId] = useState(null);
@@ -32,6 +34,20 @@ function App() {
           }
         />
       </Routes>
+
+      <ToastContainer
+position="top-center"
+autoClose={5000}
+hideProgressBar={false}
+newestOnTop={false}
+closeOnClick
+rtl={false}
+pauseOnFocusLoss
+draggable
+pauseOnHover
+theme="dark"
+transition={Bounce}
+/>
     </>
   );
 }

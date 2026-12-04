@@ -2,6 +2,7 @@
 import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { toast } from "react-toastify";
 
 const Favorites = ({ favorites, setFavorites }) => {
 
@@ -10,7 +11,7 @@ const Favorites = ({ favorites, setFavorites }) => {
 
     setFavorites(updatedFavorites);
 
-    alert("Removed from favorites");
+    toast.success("Removed from favorites");
   };
 
   return (

@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const EditMobile = ({ editId }) => {
 
@@ -44,7 +45,7 @@ const EditMobile = ({ editId }) => {
 
     } catch (error) {
       console.log(error);
-      alert("API calling failed");
+      toast.error("API calling failed");
 
     } finally {
       setLoading(false);
@@ -67,15 +68,15 @@ const EditMobile = ({ editId }) => {
       );
 
       if (apiResponse.status === 200) {
-        alert("Mobile updated successfully");
+        toast.success("Mobile updated successfully");
         navigate("/");
       } else {
-        alert("API calling failed");
+        toast.error("API calling failed");
       }
 
     } catch (error) {
       console.log(error);
-      alert("API calling failed");
+      toast.error("API calling failed");
     }
   };
 

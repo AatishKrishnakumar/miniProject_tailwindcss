@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const AddMobile = () => {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ const AddMobile = () => {
       );
 
       if (apiResponse.status === 201) {
-        alert("Mobile added successfully");
+        toast.error("Mobile added successfully");
 
         setBrand("");
         setModel("");
@@ -42,11 +43,11 @@ const AddMobile = () => {
         setImage("")
         navigate("/");
       } else {
-        alert("API calling failed");
+        toast.error("API calling failed");
       }
     } catch (error) {
       console.log(error);
-      alert("API calling failed");
+      toast.error("API calling failed");
     }
   };
 
