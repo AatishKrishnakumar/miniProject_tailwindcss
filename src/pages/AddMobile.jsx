@@ -1,12 +1,10 @@
-
-import React, { useState } from 'react'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import React, { useState } from "react";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const AddMobile = () => {
-
   const navigate = useNavigate();
 
   const [brand, setBrand] = useState("");
@@ -15,21 +13,24 @@ const AddMobile = () => {
   const [ram, setRam] = useState("");
   const [storage, setStorage] = useState("");
   const [colour, setColour] = useState("");
+  const [image,setImage]=useState("")
 
   const onAddClick = async () => {
-
     try {
-      let apiResponse = await axios.post("https://miniprojectbe.onrender.com/mobiles/", {
-        brand,
-        model,
-        price,
-        ram,
-        storage,
-        colour
-      });
+      let apiResponse = await axios.post(
+        "https://miniprojectbe.onrender.com/mobiles/",
+        {
+          brand,
+          model,
+          price,
+          ram,
+          storage,
+          colour,
+          image,
+        },
+      );
 
       if (apiResponse.status === 201) {
-
         alert("Mobile added successfully");
 
         setBrand("");
@@ -38,13 +39,11 @@ const AddMobile = () => {
         setRam("");
         setStorage("");
         setColour("");
-
+        setImage("")
         navigate("/");
-
       } else {
         alert("API calling failed");
       }
-
     } catch (error) {
       console.log(error);
       alert("API calling failed");
@@ -60,13 +59,10 @@ const AddMobile = () => {
             "url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600')",
         }}
       >
-
         <div className="min-h-screen bg-black/60">
-
           <Header />
 
           <div className="max-w-3xl mx-auto py-10 px-5">
-
             <div className="mb-5">
               <Link to="/" className="text-white hover:underline">
                 Back to Home
@@ -74,7 +70,6 @@ const AddMobile = () => {
             </div>
 
             <div className="bg-white p-6 rounded-lg shadow-lg">
-
               <h1 className="text-2xl font-bold text-gray-800 mb-2">
                 Add New Mobile
               </h1>
@@ -84,7 +79,6 @@ const AddMobile = () => {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
                 <div>
                   <label className="block mb-2 font-medium">Brand</label>
                   <input
@@ -150,11 +144,21 @@ const AddMobile = () => {
                     className="w-full border p-3 rounded-lg outline-none focus:border-blue-500"
                   />
                 </div>
-
+                
               </div>
+<div className="w-full mt-4">
+                  <label className="block mb-2 font-medium">Storage</label>
+                  <input
+                    type="text"
+                    placeholder="Image URL"
+                    value={image}
+                    onChange={(e) => setImage(e.target.value)}
+                    className="w-full border p-3 rounded-lg outline-none focus:border-blue-500"
+                  />
+                </div>
+              
 
               <div className="flex gap-3 mt-6">
-
                 <button
                   type="button"
                   onClick={onAddClick}
@@ -169,20 +173,15 @@ const AddMobile = () => {
                 >
                   Cancel
                 </Link>
-
               </div>
-
             </div>
-
           </div>
 
           <Footer />
-
         </div>
-
       </div>
     </>
-  )
-}
+  );
+};
 
-export default AddMobile
+export default AddMobile;
